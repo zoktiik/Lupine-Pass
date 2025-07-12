@@ -997,6 +997,21 @@
 	surrendering = 0
 	log_combat(src, null, "surrender ended")
 
+/mob/living/proc/toggle_passivity()
+	set name = "Toggle Passivity"
+	set category = "IC"
+	set hidden = 1
+
+	if(has_status_effect(/datum/status_effect/passivity))
+		src.passivity = 0
+		remove_status_effect(/datum/status_effect/passivity)
+		to_chat(src, span_info("I will struggle against grabs as usual."))
+	else
+		src.passivity = 1
+		apply_status_effect(/datum/status_effect/passivity)
+		to_chat(src, span_info("I will allow all grabs and resistance attempts by others."))
+
+
 /mob/proc/stop_attack(message = FALSE)
 	if(atkswinging)
 		atkswinging = FALSE
@@ -1052,6 +1067,9 @@
 			combat_modifier -= 0.15
 
 	resist_chance = clamp((((4 + (((STASTR - L.STASTR)/2) + wrestling_diff)) * 10 + rand(-5, 10)) * combat_modifier), 5, 95)
+
+	if(L.passivity)
+		resist_chance = 100
 
 	if(moving_resist && client) //we resisted by trying to move
 		client.move_delay = world.time + 20
