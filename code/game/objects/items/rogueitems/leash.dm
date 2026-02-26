@@ -134,7 +134,7 @@
 				viewing.show_message("<span class='warning'>[leash_attempt_message]</span>", 1)
 		
 		var/leashtime = 50
-		if(C.handcuffed)
+		if(C.handcuffed || C.compliance)
 			leashtime = 5
 		if(do_mob(user, C, leashtime)) //do_mob adds a progress bar, but then we also check to see if they have a collar
 			log_combat(user, C, "leashed", addition="playfully")
